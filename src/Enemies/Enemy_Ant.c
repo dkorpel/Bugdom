@@ -47,15 +47,15 @@ static void MoveAntRock(ObjNode *theNode);
 /*    CONSTANTS             */
 /****************************/
 
-#define	MAX_ANTS				5						// max # allowed active at once
+#define	MAX_ANTS				6						// max # allowed active at once
 
 #define	ANT_SCALE				1.4f
 
 #define	ANT_TARGET_OFFSET		200.0f
 
 
-#define ANT_TURN_SPEED			2.4f
-#define ANT_WALK_SPEED			400.0f
+#define ANT_TURN_SPEED			4.0f
+#define ANT_WALK_SPEED			450.0f
 #define	ANT_KNOCKDOWN_SPEED		1400.0f					// speed ball needs to go to knock this down
 
 #define	ANT_DAMAGE				0.1f
@@ -63,8 +63,8 @@ static void MoveAntRock(ObjNode *theNode);
 #define	ANT_FOOT_OFFSET			-150.0f
 #define	ANT_HEAD_OFFSET			80.0f
 
-#define	ANT_LEAVE_SPLINE_DIST	600.0f
-#define	ANT_AGGRESSIVE_STOP_DIST (ANT_LEAVE_SPLINE_DIST-200.0f)
+#define	ANT_LEAVE_SPLINE_DIST	700.0f
+#define	ANT_AGGRESSIVE_STOP_DIST (ANT_LEAVE_SPLINE_DIST-100.0f)
 
 
 
@@ -498,6 +498,7 @@ float	angleToTarget;
 			AntThrowSpear(theNode);
 	}
 
+	theNode->Skeleton->AnimSpeed = 1.5;
 
 			/* SEE IF DONE WITH ANIM */
 
@@ -545,7 +546,7 @@ ObjNode	*spearObj;
 		GiveAntASpear(theNode);																// give it a new spear (even if old is invalid)
 	}
 
-
+	theNode->Skeleton->AnimSpeed = 1.5;
 			/* SEE IF DONE WITH ANIM */
 
 	if (theNode->Skeleton->AnimHasStopped)
@@ -677,7 +678,7 @@ static void  MoveAnt_GetOffButt(ObjNode *theNode)
 
 
 				/* SEE IF DONE */
-
+	theNode->Skeleton->AnimSpeed = 1.5;
 	if (theNode->Skeleton->AnimHasStopped)
 	{
 		theNode->TopOff = ANT_HEAD_OFFSET;
@@ -1037,7 +1038,7 @@ float					rot,speed;
 
 		/* CALC THROW VECTOR */
 
-	speed = CalcQuickDistance(gMyCoord.x, gMyCoord.z, spearObj->Coord.x, spearObj->Coord.z) * 1.6f;
+	speed = CalcQuickDistance(gMyCoord.x, gMyCoord.z, spearObj->Coord.x, spearObj->Coord.z) * 1.8f;
 
 	spearObj->Rot.x = PI/2;
 	spearObj->Rot.y = rot = theEnemy->Rot.y + 0.1f;		// get aim & offset a tad
@@ -1116,7 +1117,8 @@ float	groundY;
 		gDelta.z = 0;
 		theNode->SpearIsInGround = true;
 
-		theNode->CType = CTYPE_MISC;			// when  in ground it cant hurt me, its just solid
+		theNode->CType = CTYPE_MISC;  // when  in ground it cant hurt me, its just solid
+		theNode->CBits = CBITS_TOP;   // Don't get snagged on spears
 
 		PlayEffect3D(EFFECT_HITDIRT, &gCoord);
 	}
@@ -1188,7 +1190,7 @@ Boolean KnockAntOnButt(ObjNode *enemy, float dx, float dy, float dz, float damag
 	enemy->Delta.z = dz;
 
 	MorphToSkeletonAnim(enemy->Skeleton, ANT_ANIM_FALLONBUTT, 9.0);
-	enemy->ButtTimer = 2.0;
+	enemy->ButtTimer = 1.0;
 
 	enemy->TopOff = ANT_HEAD_OFFSET/2;
 
@@ -1231,7 +1233,7 @@ Boolean KillAnt(ObjNode *theNode)
 	if (theNode->Skeleton->AnimNum != ANT_ANIM_FALLONBUTT)			// make fall on butt first
 	{
 		SetSkeletonAnim(theNode->Skeleton, ANT_ANIM_FALLONBUTT);
-		theNode->ButtTimer = 2.0;
+		theNode->ButtTimer = 1.0;
 	}
 
 	return(false);

@@ -815,7 +815,8 @@ float	amount;
 
 void LoseBallTime(float amount)
 {
-	gBallTimer -= amount;
+	gBallTimer -= amount * 0.5f;
+
 	if (gBallTimer <= 0.0f)
 	{
 		gBallTimer = 0;
@@ -1122,6 +1123,10 @@ int	i,x;
 
 void GetGreenClover(void)
 {
+	gBallTimer += 0.1f;
+	if (gBallTimer > 1.0f)
+		gBallTimer = 1.0f;
+	gInfobarUpdateBits |= UPDATE_TIMER;
 	gNumGreenClovers++;
 }
 

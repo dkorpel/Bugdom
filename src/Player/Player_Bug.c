@@ -57,7 +57,8 @@ static void TorchPlayer(void);
 #define	PLAYER_BUG_ACCEL			30.0f
 #define	PLAYER_BUG_FRICTION_ACCEL	600.0f
 #define PLAYER_BUG_SUPERFRICTION	2000.0f
-#define	PLAYER_MAX_SPEED_BUG		700.0f
+#define PLAYER_BUG_ROLL_FRICTION	1000.0f
+#define	PLAYER_MAX_SPEED_BUG		800.0f
 
 #define	PLAYER_BUG_JUMPFORCE		2000.0f
 
@@ -302,7 +303,8 @@ update:
 
 static void MovePlayerBug_RollUp(void)
 {
-	gPlayerCanMove = false;						// cant move while doing this
+	//gPlayerCanMove = false;						// cant move while doing this
+	gPlayerObj->Skeleton->AnimSpeed = 3.0;
 
 		/* SEE IF DONE */
 
@@ -314,8 +316,8 @@ static void MovePlayerBug_RollUp(void)
 
 			/* MOVE PLAYER */
 
-	DoFrictionAndGravity(PLAYER_BUG_SUPERFRICTION);						// do super friction to stop during rollup
-	if (DoPlayerMovementAndCollision(true))
+	DoFrictionAndGravity(PLAYER_BUG_FRICTION_ACCEL);
+	if (DoPlayerMovementAndCollision(false))
 		goto update;
 
 			/* UPDATE IT */
@@ -329,7 +331,8 @@ update:
 
 static void MovePlayerBug_UnRoll(void)
 {
-	gPlayerCanMove = false;						// cant move while doing this
+	//gPlayerCanMove = false;						// cant move while doing this
+	gPlayerObj->Skeleton->AnimSpeed = 3.0;
 
 		/* SEE IF DONE */
 
@@ -340,8 +343,8 @@ static void MovePlayerBug_UnRoll(void)
 
 			/* MOVE PLAYER */
 
-	DoFrictionAndGravity(PLAYER_BUG_SUPERFRICTION);						// do super friction to stop during rollup
-	if (DoPlayerMovementAndCollision(true))
+	DoFrictionAndGravity(PLAYER_BUG_FRICTION_ACCEL);
+	if (DoPlayerMovementAndCollision(false))
 		goto update;
 
 			/* UPDATE IT */
@@ -356,7 +359,8 @@ update:
 
 static void MovePlayerBug_Kick(void)
 {
-	gPlayerCanMove = false;						// cant move while doing this
+	// gPlayerCanMove = false;						// cant move while doing this
+	gPlayerObj->Skeleton->AnimSpeed = 1.75;
 
 			/* AIM AT CLOSEST KICKABLE ITEM */
 
@@ -381,7 +385,7 @@ static void MovePlayerBug_Kick(void)
 
 			/* MOVE PLAYER */
 
-	DoFrictionAndGravity(PLAYER_BUG_SUPERFRICTION*2);						// do super friction to stop
+	DoFrictionAndGravity(PLAYER_BUG_SUPERFRICTION);						// do super friction to stop
 	if (DoPlayerMovementAndCollision(true))
 		goto update;
 
@@ -411,7 +415,7 @@ static void MovePlayerBug_Jump(void)
 
 	if (gPlayerObj->StatusBits & STATUS_BIT_ONGROUND)
 	{
-		gDelta.y = 0;
+		// gDelta.y *= 0.5;
 		if (gPlayerObj->Skeleton->AnimNum == PLAYER_ANIM_JUMP)						// make sure still in jump anim
 			MorphToSkeletonAnim(gPlayerObj->Skeleton, PLAYER_ANIM_LAND, 7);
 	}
@@ -478,12 +482,12 @@ update:
 
 static void MovePlayerBug_Land(void)
 {
-	gPlayerCanMove = false;						// cant move while doing this
+	// gPlayerCanMove = false;						// cant move while doing this
 
 			/* MOVE PLAYER */
 
 	DoFrictionAndGravity(PLAYER_BUG_FRICTION_ACCEL);
-	if (DoPlayerMovementAndCollision(true))
+	if (DoPlayerMovementAndCollision(false))
 		goto update;
 
 
@@ -530,7 +534,7 @@ static void MovePlayerBug_Swim(void)
 
 			/* DO CONTROL */
 
-		DoPlayerControl_Bug(.6);
+	DoPlayerControl_Bug(1.0);
 
 
 			/* MOVE PLAYER */
@@ -603,15 +607,14 @@ static void MovePlayerBug_FallOnButt(void)
 {
 	gPlayerCanMove = false;						// cant move while doing this
 
-			/* MOVE PLAYER */
-
+	/* MOVE PLAYER */
 	DoFrictionAndGravity(PLAYER_BUG_SUPERFRICTION);
 	if (DoPlayerMovementAndCollision(true))
 		goto update;
 
 
 			/* SEE IF DONE */
-
+	gPlayerObj->Skeleton->AnimSpeed = 1.5;
 	if (gPlayerObj->Skeleton->AnimHasStopped)
 	{
 		MorphToSkeletonAnim(gPlayerObj->Skeleton, PLAYER_ANIM_STAND, 6);
@@ -1003,6 +1006,10 @@ static void MovePlayerBug_Carried(void)
 
 static void UpdatePlayer_Bug(void)
 {
+	if (GetKeyState_SDL(SDL_SCANCODE_Q))
+	{
+		gDelta.y = 6000;
+	}
 
 		/* CALC Y-ROTATION BASED ON DELTA VECTOR */
 
@@ -1115,7 +1122,7 @@ Boolean	isOnGround,isSwimming;
 		{
 			MorphToSkeletonAnim(gPlayerObj->Skeleton, PLAYER_ANIM_JUMP, 9);
 			if (isSwimming)
-				gDelta.y = PLAYER_BUG_JUMPFORCE/1.4f;
+				gDelta.y = PLAYER_BUG_JUMPFORCE / 1.25f;
 			else
 				gDelta.y = PLAYER_BUG_JUMPFORCE;
 

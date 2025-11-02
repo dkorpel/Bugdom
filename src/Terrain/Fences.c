@@ -393,6 +393,8 @@ double			oldX,oldZ,newX,newZ;
 		{
 			case	FENCE_TYPE_WHEAT:					// things can go over this
 			case	FENCE_TYPE_FOREST2:
+			case	FENCE_TYPE_POND:
+			case	FENCE_TYPE_GRASS:
 					letGoOver = true;
 					break;
 

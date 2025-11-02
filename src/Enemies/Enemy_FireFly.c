@@ -34,7 +34,7 @@ static void FireFlyGoAway(ObjNode *theNode);
 #define	FIREFLY_SCALE				.6f
 #define	FLARE_SCALE					2.2f
 
-#define	FIREFLY_CHASE_RANGE		200.0f
+#define	FIREFLY_CHASE_RANGE		150.0f
 
 #define FIREFLY_TURN_SPEED			4.0f
 
@@ -244,7 +244,7 @@ float		d;
 
 	if (gCurrentChasingFireFly == nil)
 	{
-		if (CalcQuickDistance(gCoord.x, gCoord.z, gMyCoord.x, gMyCoord.z) < FIREFLY_CHASE_RANGE)
+		if (CalcQuickDistance(gCoord.x, gCoord.z, gMyCoord.x, gMyCoord.z) < FIREFLY_CHASE_RANGE && (fabs(gCoord.y - gMyCoord.y) < FIREFLY_CHASE_RANGE))
 		{
 			theNode->Mode = FIREFLY_MODE_CHASE;
 			gCurrentChasingFireFly = theNode;
@@ -431,8 +431,8 @@ float		r,speed,y;
 	r = theNode->Rot.y;
 
 	theNode->Speed += fps * 500.0f;					// accelerate
-	if (theNode->Speed > 1000.0f)
-		theNode->Speed = 1000.0f;
+	if (theNode->Speed > 2000.0f)
+		theNode->Speed = 2000.0f;
 
 	speed = theNode->Speed;
 

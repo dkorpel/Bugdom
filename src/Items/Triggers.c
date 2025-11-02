@@ -367,6 +367,7 @@ static Boolean DoTrig_Nut(ObjNode *theNode, ObjNode *whoNode, Byte sideBits)
 				theNode->TerrainItemPtr = nil;			// dont ever come back
 			PlayEffect3D(EFFECT_POP, &theNode->Coord);
 			DeleteObject(theNode);
+			return false;
 		}
 	}
 
@@ -1451,22 +1452,3 @@ ObjNode *handle;
 
 	return(true);
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-

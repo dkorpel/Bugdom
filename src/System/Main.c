@@ -111,22 +111,22 @@ static const bool	gLevelHasCeiling[NUM_LEVEL_TYPES] =
 
 static const Byte	gLevelSuperTileActiveRange[NUM_LEVEL_TYPES] =
 {
-	5,						// garden
-	4,						// boat
-	5,						// dragonfly
-	4,						// hive
-	4,						// night
-	4						// anthill
+	16,						// garden
+	16,						// boat
+	16,						// dragonfly
+	16,						// hive
+	16,						// night
+	16						// anthill
 };
 
 static const float	gLevelFogStart[NUM_LEVEL_TYPES] =
 {
-	.5,						// garden
-	.4,						// boat
-	.6,						// forest
-	.85,					// hive
-	.4,						// night
-	.65,					// anthill
+	0.5 * .5,                // garden
+	0.5 * .4,                // boat
+	0.5 * .6,                // forest
+	0.5 * .85,               // hive
+	0.5 * .4,                // night
+	0.5 * .65,               // anthill
 };
 
 static const float	gLevelFogEnd[NUM_LEVEL_TYPES] =
@@ -467,19 +467,8 @@ QD3DSetupInputType	viewDef;
 
 	gBestCheckPoint			= -1;								// no checkpoint yet
 
-
-	if (gSuperTileActiveRange == 5)								// set yon clipping value
-	{
-		gCurrentYon = YON_DISTANCE + 1700;
-		gCycScale = 81;
-	}
-	else
-	{
-		gCurrentYon = YON_DISTANCE;
-		gCycScale = 50;
-	}
-
-
+	gCurrentYon = YON_DISTANCE;
+	gCycScale = 50 * 5;
 
 	if (gDoAutoFade)
 		gAutoFadeStatusBits = STATUS_BIT_AUTOFADE|STATUS_BIT_NOTRICACHE;

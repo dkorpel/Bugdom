@@ -44,13 +44,13 @@ enum
 
 
 #define	DRAGONFLY_JOINT_TAIL	3
-#define MAX_DRAGONFLY_FLIGHT_HEIGHT		5000.0f
+#define MAX_DRAGONFLY_FLIGHT_HEIGHT		5100.0f
 #define MAX_DRAGONFLY_FLIGHT_HEIGHT2	4000.0f
 
 #define	HONEYCOMB_PLATFORM_SCALE	2.0f
 #define	HONEYCOMB_PLATFORM_SCALE2	1.3f
 
-#define	SHIELD_TIME			10							// n seconds of shield per powerup
+#define	SHIELD_TIME			20							// n seconds of shield per powerup
 
 
 //===============================================================================

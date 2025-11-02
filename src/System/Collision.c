@@ -1153,8 +1153,10 @@ both:
 
 						/* IF DY IS STILL DOWN, THEN BOUNCE DY */
 
-			if (newDelta->y < 0.0f)
-				newDelta->y *= -.3f;
+			float minDeltaY = -100;
+
+			if (newDelta->y < minDeltaY)
+				newDelta->y = minDeltaY;
 
 
 						/* SET INFO TO TELL THAT IS ON GROUND */

@@ -33,8 +33,8 @@ static void StartNitroTrail(void);
 
 
 #define	PLAYER_BALL_ACCEL			66.0f
-#define	PLAYER_BALL_FRICTION_ACCEL	400.0f
-#define	PLAYER_MAX_SPEED_BALL		2800.0f
+#define	PLAYER_BALL_FRICTION_ACCEL	300.0f
+#define	PLAYER_MAX_SPEED_BALL		2000.0f
 
 #define	PLAYER_BALL_JUMPFORCE		1400.0f
 
@@ -234,12 +234,21 @@ static void MovePlayer_Ball(ObjNode *theNode)
 
 			/* DO CONTROL */
 
-	DoPlayerControl_Ball(theNode,1.0);
 
 
 			/* MOVE PLAYER */
 
-	DoFrictionAndGravity(PLAYER_BALL_FRICTION_ACCEL);
+	if (gPlayerObj->StatusBits & STATUS_BIT_UNDERWATER)
+	{
+		DoPlayerControl_Ball(theNode, 0.5);
+		DoFrictionAndGravity(PLAYER_BALL_FRICTION_ACCEL * 16);
+	}
+	else
+	{
+		DoPlayerControl_Ball(theNode, 1.0);
+		DoFrictionAndGravity(PLAYER_BALL_FRICTION_ACCEL);
+	}
+
 	if (DoPlayerMovementAndCollision(false))
 		goto update;
 
@@ -321,6 +330,12 @@ float	dx, dy;
 	{
 		mouseDX = dx * .05f;
 		mouseDY = dy * .05f;
+
+		if (gPlayerObj->StatusBits & STATUS_BIT_UNDERWATER)
+		{
+			slugFactor *= 0.25;
+		}
+
 		theNode->AccelVector.y = mouseDY * PLAYER_BALL_ACCEL * slugFactor;
 		theNode->AccelVector.x = mouseDX * PLAYER_BALL_ACCEL * slugFactor;
 	}
@@ -329,18 +344,24 @@ float	dx, dy;
 
 	if (gNitroTimer <= 0.0f)
 	{
-		if (GetNewKeyState(kKey_Kick) || GetNewKeyState(kKey_Jump))
+		if (GetNewKeyState(kKey_Kick))
 		{
 			theNode->Speed = gPlayerMaxSpeed;		// boost to full speed
 			gDelta.z *= 100.0f;						// boost this up really high (will get tweaked later)
 			gDelta.x *= 100.0f;
 			PlayEffect3D(EFFECT_SPEEDBOOST, &gCoord);
 			StartNitroTrail();
-			gBallTimer -= .05f;						// lose a bit more ball time
+			gBallTimer -= .025f; // lose a bit more ball time
 		}
 	}
 
+	Boolean isOnGround = (gPlayerObj->StatusBits & STATUS_BIT_ONGROUND) || (gMyDistToFloor < 100.0f);
 
+	if (GetNewKeyState(kKey_Jump) && isOnGround)
+	{
+		gDelta.y = 1200.0f;
+		PlayEffect3D(EFFECT_JUMP, &gCoord);
+	}
 			/* PREVENT GDELTA FROM GOING OVERBOARD (SOURCE PORT FIX) */
 
 	float vl = FastVectorLength2D(gDelta.x, gDelta.z);

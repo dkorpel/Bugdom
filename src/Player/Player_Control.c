@@ -23,9 +23,9 @@
 
 #define	DELTA_SUBDIV			15.0f				// smaller == more subdivisions per frame
 
-#define	MAX_PLAYER_SWIM_SPEED	250.0f
+#define	MAX_PLAYER_SWIM_SPEED	350.0f
 
-#define	VISCOUS_SPEED_MULTIPLIER 0.17f
+#define	VISCOUS_SPEED_MULTIPLIER 0.5f
 
 #define	KEY_THRUST				3500.0f
 
@@ -262,7 +262,10 @@ Boolean				killed = false;
 						/* BALL IS SWIMMING */
 				else
 				{
-					InitPlayer_Bug(gPlayerObj, &gCoord, 0, PLAYER_ANIM_SWIM);
+					if (gPlayerObj->Speed < MAX_PLAYER_SWIM_SPEED)
+					{
+						InitPlayer_Bug(gPlayerObj, &gCoord, 0, PLAYER_ANIM_SWIM);
+					}
 				}
 
 
