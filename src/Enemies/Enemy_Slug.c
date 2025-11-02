@@ -25,7 +25,7 @@ static void SetSlugCollisionInfo(ObjNode *theNode);
 /*    CONSTANTS             */
 /****************************/
 
-#define	SLUG_HEALTH		1.0f		
+#define	SLUG_HEALTH		1.0f
 #define	SLUG_DAMAGE		0.1f
 
 #define	SLUG_SCALE		3.0f
@@ -63,23 +63,23 @@ float			x,z,placement;
 
 
 				/* MAKE DEFAULT SKELETON ENEMY */
-				
+
 	newObj = MakeEnemySkeleton(SKELETON_TYPE_SLUG,x,z, SLUG_SCALE);
 	if (newObj == nil)
 		return(false);
-		
+
 	DetachObject(newObj);									// detach this object from the linked list
-	
+
 	Q3Matrix4x4_SetIdentity(&newObj->BaseTransformMatrix);	// we are going to do some manual transforms on the skeleton joints
 	newObj->Skeleton->JointsAreGlobal = true;
-		
+
 	newObj->SplineItemPtr = itemPtr;
 	newObj->SplineNum = splineNum;
-	
+
 	SetSkeletonAnim(newObj->Skeleton, SLUG_ANIM_INCH);
 
 				/* SET BETTER INFO */
-			
+
 	newObj->StatusBits		|= STATUS_BIT_ONSPLINE;
 	newObj->SplinePlacement = placement;
 	newObj->Coord.y 		-= SLUG_FOOT_OFFSET;
@@ -88,7 +88,7 @@ float			x,z,placement;
 	newObj->Damage 			= SLUG_DAMAGE;
 	newObj->Kind 			= ENEMY_KIND_SLUG;
 	newObj->BoundingSphere.radius *= 1.5f;					// Source port fix: enlarge bounding sphere, otherwise tail gets culled early
-	
+
 				/* SET COLLISION INFO */
 
 	newObj->CType			|= CTYPE_SPIKED|CTYPE_BLOCKCAMERA;
@@ -98,7 +98,7 @@ float			x,z,placement;
 
 
 			/* ADD SPLINE OBJECT TO SPLINE OBJECT LIST */
-			
+
 	AddToSplineObjectList(newObj);
 	return(true);
 }
@@ -114,10 +114,10 @@ SkeletonDefType		*skeletonDef;
 	skeletonDef = skeleton->skeletonDefinition;
 
 	theNode->CBits = CBITS_TOUCHABLE;
-	
+
 		/* ALLOCATE MEMORY FOR THE COLLISION BOXES */
-				
-	AllocateCollisionBoxMemory(theNode, skeletonDef->NumBones);	
+
+	AllocateCollisionBoxMemory(theNode, skeletonDef->NumBones);
 }
 
 
@@ -125,7 +125,7 @@ SkeletonDefType		*skeletonDef;
 
 static void MoveSlugOnSpline(ObjNode *theNode)
 {
-Boolean isVisible; 
+Boolean isVisible;
 
 	isVisible = IsSplineItemVisible(theNode);					// update its visibility
 

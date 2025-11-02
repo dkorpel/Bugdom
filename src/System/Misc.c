@@ -139,15 +139,15 @@ float RandomFloat(void)
 unsigned long	r;
 float	f;
 
-	r = MyRandomLong() & 0xfff;		
+	r = MyRandomLong() & 0xfff;
 	if (r == 0)
 		return(0);
 
 	f = (float)r;							// convert to float
 	f = f * (1.0f/(float)0xfff);			// get # between 0..1
 	return(f);
-} 
- 
+}
+
 
 
 /**************** SET MY RANDOM SEED *******************/
@@ -213,7 +213,7 @@ OSErr	iErr;
 
 
 			/* CHECK PREFERENCES FOLDER */
-			
+
 	InitPrefsFolder(false);
 }
 

@@ -269,7 +269,7 @@ static void ExplodeTriMesh(
 			/*******************************/
 			/* SCAN THRU ALL TRIMESH FACES */
 			/*******************************/
-					
+
 	for (int t = 0; t < inMesh->numTriangles; t += shardDensity)		// scan thru all faces
 	{
 				/* GET FREE SHARD INDEX */
@@ -287,7 +287,7 @@ static void ExplodeTriMesh(
 				/*********************/
 				/* INIT TRIMESH DATA */
 				/*********************/
- 
+
 				/* DO POINTS */
 
 		for (int v = 0; v < 3; v++)

@@ -44,7 +44,7 @@ float	gFramesPerSecondFrac = 1.0f/MIN_FPS;
 
 
 		/* DEBUG STUFF */
-		
+
 static TQ3Point3D		gNormalWhere;
 static TQ3Vector3D		gNormal;
 
@@ -83,10 +83,10 @@ TQ3Vector3D			fillDirection2 = { -.8, .8, -.2 };
 	viewDef->view.paneClip.bottom 	= 0;
 	viewDef->view.dontClear			= false;
 
-	viewDef->styles.interpolation 	= kQ3InterpolationStyleVertex; 
-	viewDef->styles.backfacing 		= kQ3BackfacingStyleRemove; 
-	viewDef->styles.fill			= kQ3FillStyleFilled; 
-	viewDef->styles.usePhong 		= false; 
+	viewDef->styles.interpolation 	= kQ3InterpolationStyleVertex;
+	viewDef->styles.backfacing 		= kQ3BackfacingStyleRemove;
+	viewDef->styles.fill			= kQ3FillStyleFilled;
+	viewDef->styles.usePhong 		= false;
 
 	viewDef->camera.from 			= cameraFrom;
 	viewDef->camera.to 				= cameraTo;
@@ -104,7 +104,7 @@ TQ3Vector3D			fillDirection2 = { -.8, .8, -.2 };
 	viewDef->lights.fillColor[1] 	= ambientColor;
 	viewDef->lights.fillBrightness[0] = .9;
 	viewDef->lights.fillBrightness[1] = .2;
-	
+
 	viewDef->lights.useFog 		= true;
 	viewDef->lights.fogStart 	= .8;
 	viewDef->lights.fogEnd 		= 1.0;
@@ -143,9 +143,9 @@ QD3DSetupOutputType	*outputPtr;
 	outputPtr->currentCameraCoords		= setupDefPtr->camera.from;
 
 	outputPtr->isActive = true;								// it's now an active structure
-	
+
 	outputPtr->lightList = setupDefPtr->lights;				// copy light list
-	
+
 	QD3D_MoveCameraFromTo(outputPtr,&v,&v);					// call this to set outputPtr->currentCameraCoords & camera matrix
 
 
@@ -201,9 +201,9 @@ QD3DSetupOutputType	*data;
 	data->isActive = false;									// now inactive
 
 	Render_EndScene();
-	
+
 		/* FREE MEMORY & NIL POINTER */
-		
+
 	DisposePtr((Ptr)data);
 	*dataHandle = nil;
 }
@@ -425,7 +425,7 @@ OSErr					err;
 	{
 		int potWidth = POTCeil32(header.width);
 		int potHeight = POTCeil32(header.height);
-		
+
 		if (potWidth != header.width || potHeight != header.height)
 		{
 			uint8_t* potPixelData = (uint8_t*) AllocPtr(potWidth * potHeight * 4);

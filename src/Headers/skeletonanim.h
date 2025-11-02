@@ -5,7 +5,7 @@
 
 
 		/* ANIM EVENTS */
-		
+
 #define	MAX_ANIM_EVENTS		30
 
 #define	MAX_ANIMEVENT_TYPES	7

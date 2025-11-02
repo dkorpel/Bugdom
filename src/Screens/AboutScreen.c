@@ -300,7 +300,7 @@ void DoLegalScreen(void)
 	MakeLegalScreenObjects();
 
 	QD3D_CalcFramesPerSecond();
-	
+
 	MakeFadeEvent(true);
 	FlushMouseButtonPress();
 

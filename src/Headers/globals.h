@@ -7,7 +7,7 @@
 #pragma once
 
 			/* SOME FLOATING POINT HELPERS */
-			
+
 #define EPS 1e-5					// a very small number which is useful for FP compares close to 0
 
 
@@ -31,15 +31,15 @@ typedef	unsigned short u_short;
 #define	PI					kQ3Pi	//3.141592654
 #define PI2					(2.0f*PI)
 
-															
+
 							// COLLISION SIDE INFO
 							//=================================
-							
+
 #define	SIDE_BITS_TOP		(1)							// %000001	(r/l/b/t)
 #define	SIDE_BITS_BOTTOM	(1<<1)						// %000010
-#define	SIDE_BITS_LEFT		(1<<2)						// %000100 
+#define	SIDE_BITS_LEFT		(1<<2)						// %000100
 #define	SIDE_BITS_RIGHT		(1<<3)						// %001000
-#define	SIDE_BITS_FRONT		(1<<4)						// %010000 
+#define	SIDE_BITS_FRONT		(1<<4)						// %010000
 #define	SIDE_BITS_BACK		(1<<5)						// %100000
 #define	ALL_SOLID_SIDES		(SIDE_BITS_TOP|SIDE_BITS_BOTTOM|SIDE_BITS_LEFT|SIDE_BITS_RIGHT|\
 							SIDE_BITS_FRONT|SIDE_BITS_BACK)

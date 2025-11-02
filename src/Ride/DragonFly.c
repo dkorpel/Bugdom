@@ -58,7 +58,7 @@ enum
 /*     VARIABLES      */
 /**********************/
 
-ObjNode *gCurrentDragonFly = nil;				
+ObjNode *gCurrentDragonFly = nil;
 
 
 #define SparkTimer	SpecialF[0]
@@ -77,15 +77,15 @@ TQ3Point3D	where;
 
 	if (gLevelType != LEVEL_TYPE_FOREST)					// verify level
 		DoFatalAlert("AddDragonFly: wrong level");
-		
+
 	where.x = x;
 	where.y = GetTerrainHeightAtCoord(x, z, FLOOR)+DRAGONFLY_BOTTOM_OFF;
 	where.z = z;
-	
+
 			/**************************/
-			/* CREATE SKELETON OBJECT */	
+			/* CREATE SKELETON OBJECT */
 			/**************************/
-	
+
 	gNewObjectDefinition.type 		= SKELETON_TYPE_DRAGONFLY;
 	gNewObjectDefinition.animNum 	= DRAGONFLY_ANIM_WAIT;
 	gNewObjectDefinition.coord		= where;
@@ -94,12 +94,12 @@ TQ3Point3D	where;
 	gNewObjectDefinition.moveCall 	= MoveDragonFly;
 	gNewObjectDefinition.rot 		= itemPtr->parm[0] * (PI2/16);
 	gNewObjectDefinition.scale 		= DRAGONFLY_SCALE;
-	newObj 							= MakeNewSkeletonObject(&gNewObjectDefinition);	
+	newObj 							= MakeNewSkeletonObject(&gNewObjectDefinition);
 
 	newObj->TerrainItemPtr = itemPtr;					// keep ptr to item list
 	newObj->InitCoord = gNewObjectDefinition.coord;		// remember where started
 	newObj->Mode = DRAGONFLY_MODE_NONE;
-	
+
 			/* SET TRIGGER STUFF */
 
 	newObj->CType 			= CTYPE_TRIGGER|CTYPE_PLAYERTRIGGERONLY|CTYPE_AUTOTARGET|CTYPE_AUTOTARGETJUMP;
@@ -109,13 +109,13 @@ TQ3Point3D	where;
 
 
 			/* SET COLLISION INFO */
-			
+
 //	SetObjectCollisionBounds(newObj,DRAGONFLY_TOP_OFF,-40,-80,80,80,-80);
 	SetObjectCollisionBounds(newObj,DRAGONFLY_TOP_OFF,-40,-140,140,140,-140);
 
 
 				/* MAKE SHADOW */
-				
+
 	AttachShadowToObject(newObj, 8, 15, false);
 
 	return(true);							// item was added
@@ -133,17 +133,17 @@ float	y;
 		DeleteObject(theNode);
 		return;
 	}
-	
+
 		/* IF THIS IS BEING CALLED THEN THERE SHOULDNT BE ANY SOUND */
-	
+
 	StopObjectStreamEffect(theNode);
 
 	GetObjectInfo(theNode);
-	
+
 				/***********************/
 				/* SEE IF LANDING MODE */
 				/***********************/
-				
+
 	if (theNode->Mode == DRAGONFLY_MODE_LAND)
 	{
 		gDelta.y -= 1400.0f * gFramesPerSecondFrac;
@@ -151,7 +151,7 @@ float	y;
 		gCoord.x += gDelta.x * gFramesPerSecondFrac;
 		gCoord.y += gDelta.y * gFramesPerSecondFrac;
 		gCoord.z += gDelta.z * gFramesPerSecondFrac;
-	
+
 		y = GetTerrainHeightAtCoord(gCoord.x, gCoord.z, FLOOR);			// see if hit ground
 		if ((gCoord.y - DRAGONFLY_BOTTOM_OFF) <= y)
 		{
@@ -160,7 +160,7 @@ float	y;
 			theNode->Mode = DRAGONFLY_MODE_NONE;
 			theNode->CType |= CTYPE_AUTOTARGET|CTYPE_AUTOTARGETJUMP;	// now it auto bops again
 			MorphToSkeletonAnim(theNode->Skeleton, DRAGONFLY_ANIM_WAIT, 3);
-		}	
+		}
 		UpdateDragonFly(theNode, false);
 		return;
 	}
@@ -179,7 +179,7 @@ Boolean DoTrig_DragonFly(ObjNode *theNode, ObjNode *whoNode, Byte sideBits)
 	(void) sideBits;
 
 			/* IF PLAYER IS BALL, THEN DO NOTHING */
-			
+
 	if (gPlayerMode == PLAYER_MODE_BALL)
 		return(true);
 
@@ -187,14 +187,14 @@ Boolean DoTrig_DragonFly(ObjNode *theNode, ObjNode *whoNode, Byte sideBits)
 	theNode->CType = 0;										// no collision while riding
 
 			/* SET PLAYER ANIMATION TO RIDE THIS GUY */
-			
+
 	MorphToSkeletonAnim(whoNode->Skeleton, PLAYER_ANIM_RIDEDRAGONFLY, 8);
 
 	MorphToSkeletonAnim(theNode->Skeleton, DRAGONFLY_ANIM_FLY, 5);		// dragonfly is flying
-		
+
 	gCurrentDragonFly = theNode;								// remember who we're riding
-			
-		
+
+
 	return(true);
 }
 
@@ -209,8 +209,8 @@ float	y;
 	DoFenceCollision(theNode, .3);
 
 			/* SEE IF HIT GROUND */
-			
-	y = GetTerrainHeightAtCoord(gCoord.x, gCoord.z, FLOOR);	
+
+	y = GetTerrainHeightAtCoord(gCoord.x, gCoord.z, FLOOR);
 	if ((gCoord.y - DRAGONFLY_BOTTOM_OFF) <= y)
 	{
 		gCoord.y = y + DRAGONFLY_BOTTOM_OFF;
@@ -258,7 +258,7 @@ TQ3Matrix4x4	m;
 
 
 		/* DO ROTATION WITH MOUSE DX/DY */
-			
+
 	GetMouseDelta(&mx, &my);							// remember, this is premultiplied by fractional fps
 	if (gPlayerUsingKeyControl)
 	{
@@ -293,79 +293,79 @@ TQ3Matrix4x4	m;
 
 	bug->Rot.y -= mouseDX;
 	bug->Rot.x -= mouseDY;
-	
+
 	if (bug->Rot.x > MAX_TILT)				// limit tilt
 		bug->Rot.x = MAX_TILT;
 	else
-	if (bug->Rot.x < -MAX_TILT)				
+	if (bug->Rot.x < -MAX_TILT)
 		bug->Rot.x = -MAX_TILT;
-		
-				
+
+
 			/*********************/
 			/* CALC ACCEL VECTOR */
 			/*********************/
-			
+
 	Q3Matrix4x4_SetRotate_XYZ(&m, bug->Rot.x, bug->Rot.y, bug->Rot.z);
 	Q3Vector3D_Transform(&unit, &m, &forward);
 
 	gDelta.x += forward.x * fps;
 	gDelta.y += forward.y * fps;
 	gDelta.z += forward.z * fps;
-	
-	
+
+
 				/* CALC SPEED */
-				
+
 //	oldSpeed = bug->Speed;
 	bug->Speed = FastVectorLength3D(gDelta.x, gDelta.y, gDelta.z);	// calc 3D speed value
 
 	if (bug->Speed > DRAGONFLY_MAX_SPEED)							// check max/min speeds
 	{
 		float	scale;
-		
+
 		scale = DRAGONFLY_MAX_SPEED/bug->Speed;						// get 100-% over
 		gDelta.x *= scale;											// adjust back to max (note, we dont mess with y since gravity and jump need different max's)
 		gDelta.y *= scale;
 		gDelta.z *= scale;
 		bug->Speed = DRAGONFLY_MAX_SPEED;
 	}
-	
+
 			/*****************/
 			/* MOVE DRAGONFLY */
 			/*****************/
-			
+
 	gCoord.x += gDelta.x * fps;
 	gCoord.y += gDelta.y * fps;
 	gCoord.z += gDelta.z * fps;
 
 
 			/* SEE IF MAKE BAT ATTACK */
-			
-	if (gRealLevel == LEVEL_NUM_BEACH)	
+
+	if (gRealLevel == LEVEL_NUM_BEACH)
 	{
 		if (gCoord.y > MAX_DRAGONFLY_FLIGHT_HEIGHT)				// see if reached max height
 			MakeBat(gCoord.x, gCoord.y + 100.0f, gCoord.z);		// create a bat to nab me
 	}
 	else
-	if (gRealLevel == LEVEL_NUM_FLIGHT)	
+	if (gRealLevel == LEVEL_NUM_FLIGHT)
 	{
 		if ((gCoord.y-GetTerrainHeightAtCoord(gCoord.x,gCoord.z,FLOOR)) > MAX_DRAGONFLY_FLIGHT_HEIGHT2)						// see if reached max height
 			MakeBat(gCoord.x, gCoord.y + 100.0f, gCoord.z);		// create a bat to nab me
 	}
-	
+
 
 			/*************/
 			/* CALC TILT */
 			/*************/
-			
+
 	if (bug->Speed > 0.0f)
-	{			
+	{
 		TQ3Vector2D	v1,v2;
-		
+
 		FastNormalizeVector2D(gDelta.x, gDelta.z, &v1);		// normalize my motion vector
 		FastNormalizeVector2D(forward.x, forward.z, &v2);	// normalize my thrust vector
-		
+
 		rot = Q3Vector2D_Cross(&v1,&v2);					// calc cross product
-		bug->Rot.z = rot * -.6f;	
+		bug->Rot.z = rot * -.6f;
 	}
 	else
 		bug->Rot.z = 0;										// no tilt since not moving
@@ -374,7 +374,7 @@ TQ3Matrix4x4	m;
 		/***********************/
 		/* DO COLLISION DETECT */
 		/***********************/
-		
+
 	DoDragonFlyCollisionDetect(bug);
 
 
@@ -385,24 +385,24 @@ TQ3Matrix4x4	m;
 
 	if (GetNewKeyState(kKey_Kick))
 		DragonFlyShootFireball(bug);
-	
+
 
 			/**********/
-			/* UPDATE */ 
+			/* UPDATE */
 			/**********/
-			
-	UpdateDragonFly(bug, true);	
+
+	UpdateDragonFly(bug, true);
 }
 
 
 /******************* UPDATE DRAGONFLY *********************/
 
 static void UpdateDragonFly(ObjNode *theNode, Boolean useSound)
-{	
+{
 	UpdateObject(theNode);
-	
+
 		/* UPDATE SOUND */
-		
+
 	if (theNode->EffectChannel == -1)
 	{
 		if (useSound)
@@ -423,13 +423,13 @@ TQ3Vector3D		delta;
 
 
 			/* CALC COORD OF MOUTH */
-			
+
 	FindCoordOnJoint(bug, 0, &off, &gNewObjectDefinition.coord);		// get coord of head
 
 			/******************/
 			/* MAKE NEW EVENT */
 			/******************/
-			
+
 	gNewObjectDefinition.genre 		= EVENT_GENRE;
 	gNewObjectDefinition.flags 		= 0;
 	gNewObjectDefinition.slot 		= 500;
@@ -437,31 +437,31 @@ TQ3Vector3D		delta;
 	newObj = MakeNewObject(&gNewObjectDefinition);
 	if (newObj == nil)
 		return;
-		
+
 			/* SET COLLISION INFO */
-			
+
 	newObj->CType 			= CTYPE_HURTENEMY;
 	newObj->CBits			= CBITS_TOUCHABLE;
 	SetObjectCollisionBounds(newObj,70,-70,-70,70,70,-70);
-		
-	newObj->Health = 1.8;				
+
+	newObj->Health = 1.8;
 	newObj->Damage = 2.0;					// causes massive damage
-	
+
 	newObj->SparkTimer = 0;					// spark generator timer
 	newObj->PGroupA = 						// no particle groups yet
 	newObj->PGroupB = -1;
-	
+
 			/* CALC DELTA VECTOR */
-			
+
 	FastNormalizeVector(gDelta.x, gDelta.y, gDelta.z, &delta);			// get normalized aim vector
 	delta.x *= DRAGONFLY_MAX_SPEED * 4.3f;
 	delta.y *= DRAGONFLY_MAX_SPEED * 4.3f;
 	delta.z *= DRAGONFLY_MAX_SPEED * 4.3f;
 	newObj->Delta = delta;
-	
-	
+
+
 			/* PLAY SOUND */
-			
+
 	PlayEffect(EFFECT_PLASMABURST);
 }
 
@@ -475,7 +475,7 @@ TQ3Vector3D	delta;
 float	fps = gFramesPerSecondFrac;
 
 			/* SEE IF BURNED OUT */
-			
+
 	theNode->Health -= fps;
 	if (theNode->Health <= 0.0f)
 	{
@@ -489,35 +489,35 @@ float	fps = gFramesPerSecondFrac;
 			/****************************/
 
 	GetObjectInfo(theNode);
-	
+
 	gCoord.x += gDelta.x * fps;
 	gCoord.y += gDelta.y * fps;
 	gCoord.z += gDelta.z * fps;
-	
+
 			/* SEE IF HIT ANYTHING */
-		
+
 	if (gCoord.y <= GetTerrainHeightAtCoord(gCoord.x, gCoord.z, FLOOR))
 	{
 		ExplodeFireball(theNode);
 		return;
 	}
-	
+
 	if (DoSimpleBoxCollision(gCoord.y+20,gCoord.y-20,gCoord.x-20,gCoord.x+20,gCoord.z+20,gCoord.z-20, CTYPE_MISC))
 	{
 		ExplodeFireball(theNode);
 
 			/* SEE IF HIT HIVE */
-	
+
 		if ((gCollisionList[0].objectPtr->Group == MODEL_GROUP_LEVELSPECIFIC) &&
 			(gCollisionList[0].objectPtr->Type == FOREST_MObjType_Hive))
 		{
 			RattleHive(gCollisionList[0].objectPtr);
 		}
-		
+
 		return;
 	}
 
-	
+
 	UpdateObject(theNode);
 
 
@@ -534,7 +534,7 @@ float	fps = gFramesPerSecondFrac;
 				/*********************/
 				/* DO FIRE PARTICLES */
 				/*********************/
-	
+
 				/* SEE IF MAKE NEW GROUP */
 
 		if (!VerifyParticleGroup(theNode->PGroupA))
@@ -549,24 +549,24 @@ float	fps = gFramesPerSecondFrac;
 												2.0,						// fade rate
 												PARTICLE_TEXTURE_BLUEFIRE);	// texture
 		}
-	
-	
+
+
 				/* ADD PARTICLES TO FIRE */
-				
+
 		if (theNode->PGroupA != -1)
 		{
-			delta.x = 
-			delta.y = 
-			delta.z = 0;			
+			delta.x =
+			delta.y =
+			delta.z = 0;
 			AddParticleToGroup(theNode->PGroupA, &gCoord, &delta, RandomFloat()*2.0f + 1.0, FULL_ALPHA);
 		}
-		
+
 				/**********************/
 				/* DO SPARK PARTICLES */
 				/**********************/
-	
+
 				/* SEE IF MAKE NEW GROUP */
-				
+
 		if (!VerifyParticleGroup(theNode->PGroupB))
 		{
 			theNode->PGroupB = NewParticleGroup(
@@ -579,10 +579,10 @@ float	fps = gFramesPerSecondFrac;
 												0,							// fade rate
 												PARTICLE_TEXTURE_ORANGESPOT);	// texture
 		}
-	
-	
+
+
 				/* ADD PARTICLES TO SPARK */
-				
+
 		if (theNode->PGroupB != -1)
 		{
 			for (i = 0; i < 3; i++)
@@ -590,10 +590,10 @@ float	fps = gFramesPerSecondFrac;
 				delta.x = (RandomFloat()-.5f) * 900.0f;
 				delta.y = (RandomFloat()-.5f) * 900.0f;
 				delta.z = (RandomFloat()-.5f) * 900.0f;
-				
+
 				AddParticleToGroup(theNode->PGroupB, &gCoord, &delta, RandomFloat()*2.0f + 2.0f, FULL_ALPHA);
 			}
-		}			
+		}
 	}
 }
 
@@ -604,7 +604,7 @@ static void ExplodeFireball(ObjNode *theNode)
 {
 TQ3Vector3D		delta;
 
-	
+
 	PlayEffect_Parms3D(EFFECT_PLASMAEXPLODE, &theNode->Coord, kMiddleC-4, 6.0);
 
 

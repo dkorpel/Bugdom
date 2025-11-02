@@ -48,7 +48,7 @@ void MatrixMultiplyFast(TQ3Matrix4x4 *a, TQ3Matrix4x4 *b, TQ3Matrix4x4 *result);
 
 /*********** INTERSECTION OF Y AND PLANE ********************/
 //
-// INPUT:	
+// INPUT:
 //			x/z		:	xz coords of point
 //			p		:	ptr to the plane
 //

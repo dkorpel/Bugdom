@@ -45,7 +45,7 @@ typedef struct
 	float			baseScale;
 	float			decayRate;			// shrink speed
 	float			fadeRate;
-	
+
 	float			alpha[MAX_PARTICLES];
 	float			scale[MAX_PARTICLES];
 	TQ3Point3D		coord[MAX_PARTICLES];
@@ -82,8 +82,8 @@ ObjNode *MakeRipple(float x, float y, float z, float startScale)
 {
 ObjNode	*newObj;
 
-	gNewObjectDefinition.group = GLOBAL1_MGroupNum_Ripple;	
-	gNewObjectDefinition.type = GLOBAL1_MObjType_Ripple;	
+	gNewObjectDefinition.group = GLOBAL1_MGroupNum_Ripple;
+	gNewObjectDefinition.type = GLOBAL1_MObjType_Ripple;
 	gNewObjectDefinition.coord.x = x;
 	gNewObjectDefinition.coord.y = y;
 	gNewObjectDefinition.coord.z = z;
@@ -99,9 +99,9 @@ ObjNode	*newObj;
 	newObj->RenderModifiers.drawOrder = kDrawOrder_Ripples;				// draw ripples after water
 
 	newObj->Health = .8;										// transparency value
-	
+
 	MakeObjectTransparent(newObj, newObj->Health);
-	
+
 	return(newObj);
 }
 
@@ -119,7 +119,7 @@ float	fps = gFramesPerSecondFrac;
 		DeleteObject(theNode);
 		return;
 	}
-	
+
 	MakeObjectTransparent(theNode, theNode->Health);
 
 	theNode->Scale.x += fps*6.0f;

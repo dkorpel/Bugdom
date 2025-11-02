@@ -153,7 +153,7 @@ static void MoveCamera_ModelDebug(void)
 
 	if (from.y < (to.y+CAM_MINY))													// make sure camera never under the "to" point (insures against camera flipping over)
 		from.y = (to.y+CAM_MINY);
-	
+
 	/**********************/
 	/* UPDATE CAMERA INFO */
 	/**********************/
@@ -273,7 +273,7 @@ void DoModelDebug(void)
 	for (int i = 0; i < MAX_SKELETON_TYPES; i++)
 		LoadASkeleton(i);
 
-	
+
 	/***************/
 	/* MAKE MODELS */
 	/***************/
@@ -292,7 +292,7 @@ void DoModelDebug(void)
 	do
 	{
 		changeWindowTitle = false;
-		
+
 		QD3D_CalcFramesPerSecond();
 
 		UpdateInput();
@@ -401,10 +401,10 @@ void DoModelDebug(void)
 			}
 			SDL_SetWindowTitle(gSDLWindow, titlebuf);
 		}
-		
+
 	} while (!GetKeyState(kKey_UI_Cancel));
 
-	
+
 
 	DeleteAllObjects();
 	Free3DMFGroup(MODEL_GROUP_LEVELSPECIFIC);
