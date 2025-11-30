@@ -19,6 +19,7 @@
 #define	InvincibleTimer	SpecialF[4]				// timer for invicibility after being hurt
 #define	RotDeltaX		SpecialF[1]
 #define	ExitTimer		SpecialF[0]
+#define	WaterBounceCount	SpecialL[2]			// counter for water bounces in ball form (max 2)
 
 enum
 {

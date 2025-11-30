@@ -58,7 +58,7 @@ static void TorchPlayer(void);
 #define	PLAYER_BUG_FRICTION_ACCEL	600.0f
 #define PLAYER_BUG_SUPERFRICTION	2000.0f
 #define PLAYER_BUG_ROLL_FRICTION	1000.0f
-#define	PLAYER_MAX_SPEED_BUG		800.0f
+#define	PLAYER_MAX_SPEED_BUG		750.0f
 
 #define	PLAYER_BUG_JUMPFORCE		2000.0f
 
@@ -303,8 +303,8 @@ update:
 
 static void MovePlayerBug_RollUp(void)
 {
-	//gPlayerCanMove = false;						// cant move while doing this
-	gPlayerObj->Skeleton->AnimSpeed = 3.0;
+	gPlayerCanMove = false;						// cant move while doing this
+	gPlayerObj->Skeleton->AnimSpeed = 2.0;
 
 		/* SEE IF DONE */
 
@@ -317,7 +317,7 @@ static void MovePlayerBug_RollUp(void)
 			/* MOVE PLAYER */
 
 	DoFrictionAndGravity(PLAYER_BUG_FRICTION_ACCEL);
-	if (DoPlayerMovementAndCollision(false))
+	if (DoPlayerMovementAndCollision(true))
 		goto update;
 
 			/* UPDATE IT */
@@ -332,7 +332,7 @@ update:
 static void MovePlayerBug_UnRoll(void)
 {
 	//gPlayerCanMove = false;						// cant move while doing this
-	gPlayerObj->Skeleton->AnimSpeed = 3.0;
+	gPlayerObj->Skeleton->AnimSpeed = 2.0;
 
 		/* SEE IF DONE */
 
@@ -360,7 +360,7 @@ update:
 static void MovePlayerBug_Kick(void)
 {
 	// gPlayerCanMove = false;						// cant move while doing this
-	gPlayerObj->Skeleton->AnimSpeed = 1.75;
+	gPlayerObj->Skeleton->AnimSpeed = 1.5;
 
 			/* AIM AT CLOSEST KICKABLE ITEM */
 

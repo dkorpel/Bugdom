@@ -262,9 +262,13 @@ Boolean				killed = false;
 						/* BALL IS SWIMMING */
 				else
 				{
-					if (gPlayerObj->Speed < MAX_PLAYER_SWIM_SPEED)
+					// Check if ball has bounced enough times before converting to bug
+					if (gPlayerObj->WaterBounceCount >= 2)
 					{
-						InitPlayer_Bug(gPlayerObj, &gCoord, 0, PLAYER_ANIM_SWIM);
+						if (gPlayerObj->Speed < MAX_PLAYER_SWIM_SPEED)
+						{
+							InitPlayer_Bug(gPlayerObj, &gCoord, 0, PLAYER_ANIM_SWIM);
+						}
 					}
 				}
 
@@ -275,8 +279,12 @@ Boolean				killed = false;
 					if (gDelta.y < -800.0f)
 						MakeSplash(gCoord.x, gPlayerCurrentWaterY, gCoord.z, .3, 1);
 
-				gCoord.y = gPlayerCurrentWaterY - 1.0f;
-				gDelta.y = -1.0;
+				// Only force underwater position if ball has bounced twice (or if bug)
+				if (gPlayerMode == PLAYER_MODE_BUG || (gPlayerMode == PLAYER_MODE_BALL && gPlayerObj->WaterBounceCount >= 2))
+				{
+					gCoord.y = gPlayerCurrentWaterY - 1.0f;
+					gDelta.y = -1.0;
+				}
 			}
 		}
 

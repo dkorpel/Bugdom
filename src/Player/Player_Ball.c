@@ -182,6 +182,7 @@ float	rotY;
 	newObj->InvincibleTimer = oldObj->InvincibleTimer;
 	newObj->Delta			= oldObj->Delta;
 	newObj->Rot.x = newObj->Rot.z = 0;
+	newObj->WaterBounceCount = 0;			// initialize water bounce counter
 
 			/* COPY OLD COLLISION BOX */
 
@@ -238,6 +239,8 @@ static void MovePlayer_Ball(ObjNode *theNode)
 
 			/* MOVE PLAYER */
 
+	Boolean wasUnderwater = gPlayerObj->StatusBits & STATUS_BIT_UNDERWATER;
+
 	if (gPlayerObj->StatusBits & STATUS_BIT_UNDERWATER)
 	{
 		DoPlayerControl_Ball(theNode, 0.5);
@@ -249,8 +252,41 @@ static void MovePlayer_Ball(ObjNode *theNode)
 		DoFrictionAndGravity(PLAYER_BALL_FRICTION_ACCEL);
 	}
 
-	if (DoPlayerMovementAndCollision(false))
-		goto update;
+	if (DoPlayerMovementAndCollision(false)) // STATUS_BIT_UNDERWATER gets set
+	{
+		UpdatePlayer_Ball(gPlayerObj);
+		return;
+	}
+
+			/* CHECK FOR WATER BOUNCE */
+
+	if ((gPlayerObj->StatusBits & STATUS_BIT_UNDERWATER) && !wasUnderwater)
+	{
+		// Ball just entered water
+		if (gCurrentLiquidType == LIQUID_WATER && gDelta.y < 0.0f)  // falling into water
+		{
+			if (theNode->WaterBounceCount < 2)
+			{
+				// Bounce off water surface
+				theNode->WaterBounceCount++;
+				gDelta.y = -gDelta.y * 0.7f;  // bounce with 70% of velocity
+				MakeSplash(gCoord.x, gPlayerCurrentWaterY, gCoord.z, 0.5f, 2.0f);
+				PlayEffect3D(EFFECT_SPLASH, &gCoord);
+			}
+			else
+			{
+				// Already bounced twice, now go into swimming mode
+				// (let normal underwater physics take over)
+			}
+		}
+	}
+
+			/* RESET BOUNCE COUNTER WHEN NOT IN WATER */
+
+	if (!(gPlayerObj->StatusBits & STATUS_BIT_UNDERWATER))
+	{
+		theNode->WaterBounceCount = 0;
+	}
 
 
 		/* SEE IF LEAVE NITRO TRAIL */
@@ -264,8 +300,6 @@ static void MovePlayer_Ball(ObjNode *theNode)
 	}
 
 			/* UPDATE IT */
-
-update:
 	UpdatePlayer_Ball(gPlayerObj);
 }
 
