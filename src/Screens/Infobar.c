@@ -1332,10 +1332,11 @@ static void DrawMinimap(void)
 	glScissor(scissorX, scissorY, scissorW, scissorH);
 
 	// Draw minimap background (transparent black)
-	glEnable(GL_BLEND);
+	// Save and set proper OpenGL state to prevent lighting/color interference
+	glDisable(GL_LIGHTING);				// Disable lighting so colors aren't affected
+	glDisable(GL_TEXTURE_2D);			// Disable texturing
+	glEnable(GL_BLEND);					// Enable blending for transparency
 	glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
-	glDisable(GL_TEXTURE_2D);
-
 	glColor4f(0.0f, 0.0f, 0.0f, 0.3f);  // Reduced alpha from 0.6 to 0.3 for more transparency
 	glBegin(GL_QUADS);
 		glVertex2f(MINIMAP_X, minimapY);
@@ -1442,6 +1443,7 @@ static void DrawMinimap(void)
 	// Restore GL state
 	glDisable(GL_SCISSOR_TEST);
 	glEnable(GL_TEXTURE_2D);
+	// glEnable(GL_LIGHTING);				// Re-enable lighting for normal rendering
 	glColor4f(1.0f, 1.0f, 1.0f, 1.0f);
 	glLineWidth(1.0f);
 	glPointSize(1.0f);

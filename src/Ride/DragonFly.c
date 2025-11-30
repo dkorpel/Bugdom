@@ -501,16 +501,34 @@ float	fps = gFramesPerSecondFrac;
 		return;
 	}
 
-	if (DoSimpleBoxCollision(gCoord.y+20,gCoord.y-20,gCoord.x-20,gCoord.x+20,gCoord.z+20,gCoord.z-20, CTYPE_MISC))
+	if (DoSimpleBoxCollision(gCoord.y+20,gCoord.y-20,gCoord.x-20,gCoord.x+20,gCoord.z+20,gCoord.z-20, CTYPE_MISC|CTYPE_TRIGGER|CTYPE_KICKABLE))
 	{
+		ObjNode *hitObj = gCollisionList[0].objectPtr;
+
 		ExplodeFireball(theNode);
 
 			/* SEE IF HIT HIVE */
 
-		if ((gCollisionList[0].objectPtr->Group == MODEL_GROUP_LEVELSPECIFIC) &&
-			(gCollisionList[0].objectPtr->Type == FOREST_MObjType_Hive))
+		if ((hitObj->Group == MODEL_GROUP_LEVELSPECIFIC) &&
+			(hitObj->Type == FOREST_MObjType_Hive))
 		{
-			RattleHive(gCollisionList[0].objectPtr);
+			RattleHive(hitObj);
+		}
+
+			/* SEE IF HIT NUT */
+
+		else if ((hitObj->Group == GLOBAL1_MGroupNum_Nut) &&
+				 (hitObj->Type == GLOBAL1_MObjType_Nut))
+		{
+			KickNut(nil, hitObj);
+		}
+
+			/* SEE IF HIT LADYBUG CAGE */
+
+		else if ((hitObj->Group == MODEL_GROUP_GLOBAL1) &&
+				 (hitObj->Type == GLOBAL1_MObjType_LadyBugCage))
+		{
+			KickLadyBugBox(hitObj);
 		}
 
 		return;

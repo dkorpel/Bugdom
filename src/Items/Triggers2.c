@@ -222,6 +222,11 @@ TQ3Vector3D		delta;
 
 	PlayEffect3D(EFFECT_CHECKPOINT, &theNode->Coord);
 
+			/* REPLENISH HEALTH AND BALL METER */
+
+	GetHealth(1.0f);					// fully replenish health
+	gBallTimer = 1.0f;					// fully replenish ball meter
+	gInfobarUpdateBits |= UPDATE_HEALTH | UPDATE_TIMER;
 
 			/* REMOVE DROPLET FROM CHECKPOINT */
 

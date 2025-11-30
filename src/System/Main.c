@@ -237,7 +237,7 @@ void InitPrefs(void)
 	gGamePrefs.mouseSensitivityLevel= DEFAULT_MOUSE_SENSITIVITY_LEVEL;
 	gGamePrefs.dragonflyControl		= 0;
 	gGamePrefs.lowDetail			= false;
-	gGamePrefs.showBottomBar		= true;
+	gGamePrefs.showBottomBar		= false;
 	gGamePrefs.force4x3AspectRatio	= false;
 	gGamePrefs.fullscreen			= true;
 	gGamePrefs.vsync				= true;
