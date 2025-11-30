@@ -1289,9 +1289,21 @@ static void DrawMinimap(void)
 	float centerX = gMyCoord.x;
 	float centerZ = gMyCoord.z;
 	float halfRange = MINIMAP_RANGE / 2.0f;
-	int mapX, mapY;
-	// Use 640x480 coordinate system (480 - size - margin)
-	int minimapY = 480 - MINIMAP_SIZE - 10;
+	float mapX, mapY;
+	// Position minimap higher to avoid bottom bar (about 70 pixels from bottom)
+	int minimapY = 480 - MINIMAP_SIZE - 70;
+
+	// Enable scissor test to clip everything to minimap bounds
+	glEnable(GL_SCISSOR_TEST);
+	// Note: scissor uses window coordinates, need to convert from 640x480 to actual window size
+	extern int gWindowWidth, gWindowHeight;
+	float scaleX = (float)gWindowWidth / 640.0f;
+	float scaleY = (float)gWindowHeight / 480.0f;
+	int scissorX = (int)(MINIMAP_X * scaleX);
+	int scissorY = (int)((480 - minimapY - MINIMAP_SIZE) * scaleY);  // OpenGL Y is bottom-up
+	int scissorW = (int)(MINIMAP_SIZE * scaleX);
+	int scissorH = (int)(MINIMAP_SIZE * scaleY);
+	glScissor(scissorX, scissorY, scissorW, scissorH);
 
 	// Draw minimap background (semi-transparent black)
 	glEnable(GL_BLEND);
@@ -1388,6 +1400,7 @@ static void DrawMinimap(void)
 	glEnd();
 
 	// Restore GL state
+	glDisable(GL_SCISSOR_TEST);
 	glEnable(GL_TEXTURE_2D);
 	glColor4f(1.0f, 1.0f, 1.0f, 1.0f);
 	glLineWidth(1.0f);
