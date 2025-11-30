@@ -1293,10 +1293,11 @@ static void DrawMinimap(void)
 	// Position minimap higher to avoid bottom bar (about 70 pixels from bottom)
 	int minimapY = 480 - MINIMAP_SIZE - 70;
 
-	// Get player rotation for map rotation
-	float playerAngle = gPlayerObj->Rot.y;
-	float cosAngle = cos(playerAngle);
-	float sinAngle = sin(playerAngle);
+	// Get camera rotation for map rotation (use camera angle, not player angle)
+	extern float gPlayerToCameraAngle;
+	float cameraAngle = gPlayerToCameraAngle; // gPlayerObj->Rot.y +
+	float cosAngle = cos(cameraAngle);
+	float sinAngle = sin(cameraAngle);
 
 	// Enable scissor test to clip everything to minimap bounds
 	glEnable(GL_SCISSOR_TEST);
