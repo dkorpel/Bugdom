@@ -746,7 +746,7 @@ ObjNode	*newObj;
 				else
 				{
 					SetObjectCollisionBounds(newObj,600,-200,-360,360,360,-360);		// big
-					newObj->CType |= CTYPE_IMPENETRABLE;
+					// Removed CTYPE_IMPENETRABLE to allow smooth sliding along rocks
 				}
 				break;
 	}

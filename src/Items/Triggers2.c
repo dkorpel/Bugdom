@@ -265,7 +265,7 @@ float		y;
 
 
 	logObj->TerrainItemPtr = itemPtr;			// keep ptr to item list
-	logObj->CType = CTYPE_MISC|CTYPE_BLOCKCAMERA|CTYPE_IMPENETRABLE;
+	logObj->CType = CTYPE_MISC | CTYPE_BLOCKCAMERA; // |CTYPE_IMPENETRABLE
 	logObj->CBits = CBITS_ALLSOLID;
 
 			/* BUILD COLLISION BOXES */
@@ -464,7 +464,7 @@ ObjNode	*newObj;
 				/* SET TRIGGER STUFF */
 
 	newObj->CType 			= CTYPE_MISC|CTYPE_TRIGGER|CTYPE_PLAYERTRIGGERONLY|CTYPE_AUTOTARGET|
-							CTYPE_KICKABLE|CTYPE_IMPENETRABLE;
+							CTYPE_KICKABLE;
 	newObj->CBits 			= CBITS_ALLSOLID;
 	newObj->TriggerSides 	= ALL_SOLID_SIDES;				// side(s) to activate it
 	newObj->Kind 			= TRIGTYPE_KINGPIPE;

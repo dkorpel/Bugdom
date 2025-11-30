@@ -122,9 +122,9 @@ static const Byte	gLevelSuperTileActiveRange[NUM_LEVEL_TYPES] =
 static const float	gLevelFogStart[NUM_LEVEL_TYPES] =
 {
 	0.5 * .5,                // garden
-	0.5 * .4,                // boat
-	0.5 * .6,                // forest
-	0.5 * .85,               // hive
+	0.25 * 0.5 * .4,                // boat
+	0.25 * 0.5 * .6,                // forest
+	0.25 * 0.5 * .85,               // hive
 	0.5 * .4,                // night
 	0.5 * .65,               // anthill
 };
@@ -132,9 +132,9 @@ static const float	gLevelFogStart[NUM_LEVEL_TYPES] =
 static const float	gLevelFogEnd[NUM_LEVEL_TYPES] =
 {
 	.9,						// garden
-	1,						// boat
-	.85,					// dragonfly
-	1.0,					// hive
+	0.25 * 1,						// boat
+	0.25 * .85,					// dragonfly
+	0.25 * 1.0,					// hive
 	.9,						// night
 	1,						// anthill
 };

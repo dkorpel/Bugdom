@@ -28,7 +28,7 @@ static void PondFish_ContinueEatingPlayer(ObjNode *fish);
 /*    CONSTANTS             */
 /****************************/
 
-#define	MAX_PONDFISH			3
+#define	MAX_PONDFISH			64		// Original 3 is too low with larger draw distance
 
 #define	PONDFISH_Y				(WATER_Y-240.0f)
 

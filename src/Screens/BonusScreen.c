@@ -414,6 +414,19 @@ ObjNode	*ladybugs[100];
 
 		PlayEffect(EFFECT_BONUSCLICK);
 		DrawBonusStuff(.2);
+
+		// Check if user wants to skip
+		UpdateInput();
+		if (GetSkipScreenInput())
+		{
+			// Fast-forward the rest
+			for (int j = i + 1; j < gNumLadyBugsThisArea; j++)
+			{
+				gBonusValue += LADYBUG_BONUS_POINTS;
+			}
+			BuildBonusDigits();
+			break;
+		}
 	}
 
 	DrawBonusStuff(1);
@@ -474,6 +487,19 @@ ObjNode	*clovers[MAX_CLOVERS_SHOWN];
 
 		PlayEffect(sfx);
 		DrawBonusStuff(.2);
+
+		// Check if user wants to skip
+		UpdateInput();
+		if (GetSkipScreenInput())
+		{
+			// Fast-forward the rest
+			for (int j = i + 1; j < n; j++)
+			{
+				gBonusValue += pointsPerClover;
+			}
+			BuildBonusDigits();
+			break;
+		}
 
 		c++;
 		if (c >= 14)
@@ -571,6 +597,18 @@ static void TallyTotalScore(void)
 	while(gBonusValue > 0)
 	{
 		DrawBonusStuff(.05);
+
+		// Check if user wants to skip
+		UpdateInput();
+		if (GetSkipScreenInput())
+		{
+			// Fast-forward: add all remaining bonus to score
+			gScore += gBonusValue;
+			gBonusValue = 0;
+			BuildScoreDigits();
+			BuildBonusDigits();
+			break;
+		}
 
 		if (gBonusValue >= 500)
 		{
@@ -702,6 +740,13 @@ static void DrawBonusStuff(float duration)
 	do
 	{
 		UpdateInput();
+
+		// Allow skipping with any of the skip screen inputs
+		if (GetSkipScreenInput())
+		{
+			break;
+		}
+
 		MoveObjects();
 		QD3D_DrawScene(gGameViewInfoPtr,DrawObjects);
 		QD3D_CalcFramesPerSecond();

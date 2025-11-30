@@ -73,8 +73,10 @@ static void DrawMinimap(void);
 
 #define	MINIMAP_SIZE		120		// minimap square size in pixels
 #define	MINIMAP_X			10		// minimap X position (bottom-left)
-#define	MINIMAP_RANGE		10000.0f	// how many game units to show (increased for more zoom out)
-#define	MINIMAP_SCALE		(MINIMAP_SIZE / MINIMAP_RANGE)
+#define	MINIMAP_RANGE_MIN	5000.0f		// minimum range (most zoomed in)
+#define	MINIMAP_RANGE_MAX	40000.0f	// maximum range (most zoomed out)
+#define	MINIMAP_RANGE_DEFAULT	20000.0f	// default range
+#define	MINIMAP_RANGE_STEP	8000.0f		// zoom step size
 
 
 		/* INFOBAR OBJTYPES */
@@ -172,6 +174,8 @@ static Byte		gOldLeftArmType, gOldRightArmType;
 
 static Boolean	gBallIconIsDisplayed;
 static Boolean	gBossHealthWasUpdated;
+
+static float	gMinimapRange = MINIMAP_RANGE_DEFAULT;	// current minimap zoom range
 
 static const int	gNitroGaugeMaxSkipsPerRow = 8;
 static Rect			gNitroGaugeRect;
@@ -1288,14 +1292,30 @@ static void DrawMinimap(void)
 	int f, n;
 	float centerX = gMyCoord.x;
 	float centerZ = gMyCoord.z;
-	float halfRange = MINIMAP_RANGE / 2.0f;
+
+	// Handle zoom keys (3 = zoom in, 4 = zoom out)
+	if (GetNewKeyState_SDL(SDL_SCANCODE_3))
+	{
+		gMinimapRange -= MINIMAP_RANGE_STEP;
+		if (gMinimapRange < MINIMAP_RANGE_MIN)
+			gMinimapRange = MINIMAP_RANGE_MIN;
+	}
+	else if (GetNewKeyState_SDL(SDL_SCANCODE_4))
+	{
+		gMinimapRange += MINIMAP_RANGE_STEP;
+		if (gMinimapRange > MINIMAP_RANGE_MAX)
+			gMinimapRange = MINIMAP_RANGE_MAX;
+	}
+
+	float halfRange = gMinimapRange / 2.0f;
+	float minimapScale = MINIMAP_SIZE / gMinimapRange;
 	float mapX, mapY;
 	// Position minimap higher to avoid bottom bar (about 70 pixels from bottom)
 	int minimapY = 480 - MINIMAP_SIZE - 70;
 
 	// Get camera rotation for map rotation (use camera angle, not player angle)
 	extern float gPlayerToCameraAngle;
-	float cameraAngle = gPlayerToCameraAngle; // gPlayerObj->Rot.y +
+	float cameraAngle = -gPlayerToCameraAngle; // gPlayerObj->Rot.y +
 	float cosAngle = cos(cameraAngle);
 	float sinAngle = sin(cameraAngle);
 
@@ -1311,12 +1331,12 @@ static void DrawMinimap(void)
 	int scissorH = (int)(MINIMAP_SIZE * scaleY);
 	glScissor(scissorX, scissorY, scissorW, scissorH);
 
-	// Draw minimap background (semi-transparent black)
+	// Draw minimap background (transparent black)
 	glEnable(GL_BLEND);
 	glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
 	glDisable(GL_TEXTURE_2D);
 
-	glColor4f(0.0f, 0.0f, 0.0f, 0.6f);
+	glColor4f(0.0f, 0.0f, 0.0f, 0.3f);  // Reduced alpha from 0.6 to 0.3 for more transparency
 	glBegin(GL_QUADS);
 		glVertex2f(MINIMAP_X, minimapY);
 		glVertex2f(MINIMAP_X + MINIMAP_SIZE, minimapY);
@@ -1365,8 +1385,8 @@ static void DrawMinimap(void)
 			float rotatedZ = dx * sinAngle + dz * cosAngle;
 
 			// Convert to minimap coords
-			mapX = MINIMAP_X + MINIMAP_SIZE/2 + rotatedX * MINIMAP_SCALE;
-			mapY = minimapY + MINIMAP_SIZE/2 + rotatedZ * MINIMAP_SCALE;
+			mapX = MINIMAP_X + MINIMAP_SIZE/2 + rotatedX * minimapScale;
+			mapY = minimapY + MINIMAP_SIZE/2 + rotatedZ * minimapScale;
 
 			glVertex2f(mapX, mapY);
 		}
@@ -1375,7 +1395,7 @@ static void DrawMinimap(void)
 
 	// Draw nuts (yellow dots, larger and more visible)
 	glPointSize(12.0f);
-	glColor4f(0.9f, 0.7f, 0.1f, 1.0f);  // Yellow
+	glColor4f(0.9f, 0.7f, 0.1f, 1.0f);
 	glBegin(GL_POINTS);
 
 	obj = gFirstNodePtr;
@@ -1384,7 +1404,9 @@ static void DrawMinimap(void)
 		// Check if this is a nut (Type 0 in Global1 group based on terrain item code)
 		if (obj->Genre == DISPLAY_GROUP_GENRE &&
 		    obj->Group == MODEL_GROUP_GLOBAL1 &&
-		    obj->Type == GLOBAL1_MObjType_Nut)
+			(obj->Type == GLOBAL1_MObjType_Nut ||
+			obj->Type == GLOBAL1_MObjType_LadyBugCage)
+		)
 		{
 			float dx = obj->Coord.x - centerX;
 			float dz = obj->Coord.z - centerZ;
@@ -1397,8 +1419,8 @@ static void DrawMinimap(void)
 				float rotatedX = dx * cosAngle - dz * sinAngle;
 				float rotatedZ = dx * sinAngle + dz * cosAngle;
 
-				mapX = MINIMAP_X + MINIMAP_SIZE/2 + rotatedX * MINIMAP_SCALE;
-				mapY = minimapY + MINIMAP_SIZE/2 + rotatedZ * MINIMAP_SCALE;
+				mapX = MINIMAP_X + MINIMAP_SIZE/2 + rotatedX * minimapScale;
+				mapY = minimapY + MINIMAP_SIZE/2 + rotatedZ * minimapScale;
 				glVertex2f(mapX, mapY);
 			}
 		}

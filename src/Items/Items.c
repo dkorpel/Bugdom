@@ -413,7 +413,7 @@ ObjNode	*newObj;
 
 	newObj->TerrainItemPtr = itemPtr;								// keep ptr to item list
 
-	newObj->CType = CTYPE_MISC|CTYPE_BLOCKCAMERA|CTYPE_IMPENETRABLE;
+	newObj->CType = CTYPE_MISC|CTYPE_BLOCKCAMERA;
 	newObj->CBits = CBITS_ALLSOLID;
 
 	if (gLevelType == LEVEL_TYPE_POND)
@@ -937,7 +937,7 @@ ObjNode	*newObj;
 
 	newObj->TerrainItemPtr = itemPtr;								// keep ptr to item list
 
-	newObj->CType = CTYPE_MISC|CTYPE_BLOCKSHADOW|CTYPE_BLOCKCAMERA|CTYPE_IMPENETRABLE|CTYPE_IMPENETRABLE2;
+	newObj->CType = CTYPE_MISC|CTYPE_BLOCKSHADOW|CTYPE_BLOCKCAMERA; // |CTYPE_IMPENETRABLE|CTYPE_IMPENETRABLE2;
 	newObj->CBits = CBITS_ALLSOLID;
 	SetObjectCollisionBounds(newObj,15,-900,-400,400,400,-400);
 
@@ -1255,7 +1255,7 @@ ObjNode	*newObj;
 
 	newObj->TerrainItemPtr = itemPtr;								// keep ptr to item list
 
-	newObj->CType = CTYPE_MISC|CTYPE_IMPENETRABLE;
+	newObj->CType = CTYPE_MISC;
 	newObj->CBits = CBITS_ALLSOLID;
 	SetObjectCollisionBounds(newObj,5000,-300,-550,550,550,-550);
 
