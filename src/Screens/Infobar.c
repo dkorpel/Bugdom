@@ -12,6 +12,7 @@
 
 #include "game.h"
 #include <stdlib.h>
+#include <math.h>
 
 
 /****************************/
@@ -29,6 +30,7 @@ static void ShowLives(void);
 static void ShowBlueClover(void);
 static void ShowGoldClover(void);
 static void ShowBossHealth(void);
+static void DrawMinimap(void);
 
 
 /****************************/
@@ -68,6 +70,11 @@ static void ShowBossHealth(void);
 #define	INFOBAR_TEXTURE_WIDTH	1024
 #define	INFOBAR_TEXTURE_HEIGHT	128
 #define	BOTTOM_BAR_Y_IN_TEXTURE	64
+
+#define	MINIMAP_SIZE		120		// minimap square size in pixels
+#define	MINIMAP_X			10		// minimap X position (bottom-left)
+#define	MINIMAP_RANGE		2000.0f	// how many game units to show
+#define	MINIMAP_SCALE		(MINIMAP_SIZE / MINIMAP_RANGE)
 
 
 		/* INFOBAR OBJTYPES */
@@ -1270,6 +1277,124 @@ int		w,x;
 }
 
 
+/********************* DRAW MINIMAP *********************/
+//
+// Draws a minimap showing nearby nuts and terrain walls
+//
+
+static void DrawMinimap(void)
+{
+	ObjNode *obj;
+	int f, n;
+	float centerX = gMyCoord.x;
+	float centerZ = gMyCoord.z;
+	float halfRange = MINIMAP_RANGE / 2.0f;
+	int mapX, mapY;
+	// Use 640x480 coordinate system (480 - size - margin)
+	int minimapY = 480 - MINIMAP_SIZE - 10;
+
+	// Draw minimap background (semi-transparent black)
+	glEnable(GL_BLEND);
+	glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
+	glDisable(GL_TEXTURE_2D);
+
+	glColor4f(0.0f, 0.0f, 0.0f, 0.6f);
+	glBegin(GL_QUADS);
+		glVertex2f(MINIMAP_X, minimapY);
+		glVertex2f(MINIMAP_X + MINIMAP_SIZE, minimapY);
+		glVertex2f(MINIMAP_X + MINIMAP_SIZE, minimapY + MINIMAP_SIZE);
+		glVertex2f(MINIMAP_X, minimapY + MINIMAP_SIZE);
+	glEnd();
+
+	// Draw border
+	glColor4f(1.0f, 1.0f, 1.0f, 0.8f);
+	glLineWidth(2.0f);
+	glBegin(GL_LINE_LOOP);
+		glVertex2f(MINIMAP_X, minimapY);
+		glVertex2f(MINIMAP_X + MINIMAP_SIZE, minimapY);
+		glVertex2f(MINIMAP_X + MINIMAP_SIZE, minimapY + MINIMAP_SIZE);
+		glVertex2f(MINIMAP_X, minimapY + MINIMAP_SIZE);
+	glEnd();
+
+	// Draw fences/walls (white lines)
+	glColor4f(0.8f, 0.8f, 0.8f, 0.9f);
+	glLineWidth(1.5f);
+
+	for (f = 0; f < gNumFences; f++)
+	{
+		FenceDefType *fence = &gFenceList[f];
+
+		// Check if fence is in range
+		if (fence->bBox.left > centerX + halfRange ||
+		    fence->bBox.right < centerX - halfRange ||
+		    fence->bBox.top > centerZ + halfRange ||
+		    fence->bBox.bottom < centerZ - halfRange)
+			continue;
+
+		// Draw fence segments
+		glBegin(GL_LINE_STRIP);
+		for (n = 0; n < fence->numNubs; n++)
+		{
+			float fx = (*fence->nubList)[n].x;
+			float fz = (*fence->nubList)[n].z;
+
+			// Convert to minimap coords
+			mapX = MINIMAP_X + MINIMAP_SIZE/2 + (fx - centerX) * MINIMAP_SCALE;
+			mapY = minimapY + MINIMAP_SIZE/2 + (fz - centerZ) * MINIMAP_SCALE;
+
+			glVertex2f(mapX, mapY);
+		}
+		glEnd();
+	}
+
+	// Draw nuts (yellow dots)
+	glPointSize(5.0f);
+	glColor4f(1.0f, 1.0f, 0.0f, 1.0f);  // Yellow
+	glBegin(GL_POINTS);
+
+	obj = gFirstNodePtr;
+	while (obj != NULL)
+	{
+		// Check if this is a nut (Type 0 in Global1 group based on terrain item code)
+		if (obj->Genre == DISPLAY_GROUP_GENRE &&
+		    obj->Group == MODEL_GROUP_GLOBAL1 &&
+		    obj->Type == GLOBAL1_MObjType_Nut)
+		{
+			float dx = obj->Coord.x - centerX;
+			float dz = obj->Coord.z - centerZ;
+			float dist = sqrt(dx*dx + dz*dz);
+
+			// Only show if in range
+			if (dist < halfRange)
+			{
+				mapX = MINIMAP_X + MINIMAP_SIZE/2 + dx * MINIMAP_SCALE;
+				mapY = minimapY + MINIMAP_SIZE/2 + dz * MINIMAP_SCALE;
+				glVertex2f(mapX, mapY);
+			}
+		}
+		obj = obj->NextNode;
+	}
+	glEnd();
+
+	// Draw player position (green triangle pointing up)
+	glColor4f(0.0f, 1.0f, 0.0f, 1.0f);  // Green
+	mapX = MINIMAP_X + MINIMAP_SIZE/2;
+	mapY = minimapY + MINIMAP_SIZE/2;
+
+	glBegin(GL_TRIANGLES);
+		glVertex2f(mapX, mapY - 5);         // top
+		glVertex2f(mapX - 4, mapY + 3);     // bottom left
+		glVertex2f(mapX + 4, mapY + 3);     // bottom right
+	glEnd();
+
+	// Restore GL state
+	glEnable(GL_TEXTURE_2D);
+	glColor4f(1.0f, 1.0f, 1.0f, 1.0f);
+	glLineWidth(1.0f);
+	glPointSize(1.0f);
+}
+
+
 void SubmitInfobarOverlay(void)
 {
 	if (!gInfobarTextureName)
@@ -1297,4 +1422,7 @@ void SubmitInfobarOverlay(void)
 
 	if (gGamePrefs.showBottomBar || gBossHealthWasUpdated)
 		Render_SubmitMesh(gInfobarBottomMesh, NULL, &kDefaultRenderMods_UI, &kQ3Point3D_Zero);
+
+	// Draw minimap
+	DrawMinimap();
 }
