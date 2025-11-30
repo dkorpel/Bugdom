@@ -73,7 +73,7 @@ static void DrawMinimap(void);
 
 #define	MINIMAP_SIZE		120		// minimap square size in pixels
 #define	MINIMAP_X			10		// minimap X position (bottom-left)
-#define	MINIMAP_RANGE		2000.0f	// how many game units to show
+#define	MINIMAP_RANGE		10000.0f	// how many game units to show (increased for more zoom out)
 #define	MINIMAP_SCALE		(MINIMAP_SIZE / MINIMAP_RANGE)
 
 
@@ -1293,6 +1293,11 @@ static void DrawMinimap(void)
 	// Position minimap higher to avoid bottom bar (about 70 pixels from bottom)
 	int minimapY = 480 - MINIMAP_SIZE - 70;
 
+	// Get player rotation for map rotation
+	float playerAngle = gPlayerObj->Rot.y;
+	float cosAngle = cos(playerAngle);
+	float sinAngle = sin(playerAngle);
+
 	// Enable scissor test to clip everything to minimap bounds
 	glEnable(GL_SCISSOR_TEST);
 	// Note: scissor uses window coordinates, need to convert from 640x480 to actual window size
@@ -1328,9 +1333,9 @@ static void DrawMinimap(void)
 		glVertex2f(MINIMAP_X, minimapY + MINIMAP_SIZE);
 	glEnd();
 
-	// Draw fences/walls (white lines)
+	// Draw fences/walls (white lines, thicker)
 	glColor4f(0.8f, 0.8f, 0.8f, 0.9f);
-	glLineWidth(1.5f);
+	glLineWidth(5.0f);
 
 	for (f = 0; f < gNumFences; f++)
 	{
@@ -1350,18 +1355,26 @@ static void DrawMinimap(void)
 			float fx = (*fence->nubList)[n].x;
 			float fz = (*fence->nubList)[n].z;
 
+			// Convert to world-relative coords
+			float dx = fx - centerX;
+			float dz = fz - centerZ;
+
+			// Apply rotation around player
+			float rotatedX = dx * cosAngle - dz * sinAngle;
+			float rotatedZ = dx * sinAngle + dz * cosAngle;
+
 			// Convert to minimap coords
-			mapX = MINIMAP_X + MINIMAP_SIZE/2 + (fx - centerX) * MINIMAP_SCALE;
-			mapY = minimapY + MINIMAP_SIZE/2 + (fz - centerZ) * MINIMAP_SCALE;
+			mapX = MINIMAP_X + MINIMAP_SIZE/2 + rotatedX * MINIMAP_SCALE;
+			mapY = minimapY + MINIMAP_SIZE/2 + rotatedZ * MINIMAP_SCALE;
 
 			glVertex2f(mapX, mapY);
 		}
 		glEnd();
 	}
 
-	// Draw nuts (yellow dots)
-	glPointSize(5.0f);
-	glColor4f(1.0f, 1.0f, 0.0f, 1.0f);  // Yellow
+	// Draw nuts (yellow dots, larger and more visible)
+	glPointSize(12.0f);
+	glColor4f(0.9f, 0.7f, 0.1f, 1.0f);  // Yellow
 	glBegin(GL_POINTS);
 
 	obj = gFirstNodePtr;
@@ -1379,8 +1392,12 @@ static void DrawMinimap(void)
 			// Only show if in range
 			if (dist < halfRange)
 			{
-				mapX = MINIMAP_X + MINIMAP_SIZE/2 + dx * MINIMAP_SCALE;
-				mapY = minimapY + MINIMAP_SIZE/2 + dz * MINIMAP_SCALE;
+				// Apply rotation around player
+				float rotatedX = dx * cosAngle - dz * sinAngle;
+				float rotatedZ = dx * sinAngle + dz * cosAngle;
+
+				mapX = MINIMAP_X + MINIMAP_SIZE/2 + rotatedX * MINIMAP_SCALE;
+				mapY = minimapY + MINIMAP_SIZE/2 + rotatedZ * MINIMAP_SCALE;
 				glVertex2f(mapX, mapY);
 			}
 		}
@@ -1388,15 +1405,15 @@ static void DrawMinimap(void)
 	}
 	glEnd();
 
-	// Draw player position (green triangle pointing up)
+	// Draw player position (green triangle pointing up/forward)
 	glColor4f(0.0f, 1.0f, 0.0f, 1.0f);  // Green
 	mapX = MINIMAP_X + MINIMAP_SIZE/2;
 	mapY = minimapY + MINIMAP_SIZE/2;
 
 	glBegin(GL_TRIANGLES);
-		glVertex2f(mapX, mapY - 5);         // top
-		glVertex2f(mapX - 4, mapY + 3);     // bottom left
-		glVertex2f(mapX + 4, mapY + 3);     // bottom right
+		glVertex2f(mapX, mapY - 8);         // top (pointing forward)
+		glVertex2f(mapX - 6, mapY + 5);     // bottom left
+		glVertex2f(mapX + 6, mapY + 5);     // bottom right
 	glEnd();
 
 	// Restore GL state
