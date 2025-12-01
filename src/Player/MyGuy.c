@@ -428,6 +428,9 @@ TQ3Vector3D	delta;
 	if (gPlayerObj->InvincibleTimer > 0.0f)						// cant be harmed if invincible
 		return;
 
+	if (gNitroTimer > 0.0f && gPlayerMode == PLAYER_MODE_BALL)		// cant be harmed during nitro boost in ball mode
+		return;
+
 	if (gPlayerObj->InvincibleTimer < invincibleDuration)
 		gPlayerObj->InvincibleTimer = invincibleDuration;	// make me invincible for a while
 

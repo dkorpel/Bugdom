@@ -78,6 +78,7 @@ extern	Boolean						gMuteMusicFlag;
 extern	Boolean						gPlayerCanMove;
 extern	Boolean						gPlayerGotKilledFlag;
 extern	Boolean						gPlayerKnockOnButt;
+extern	float						gNitroTimer;
 extern	Boolean						gPlayerUsingKeyControl;
 extern	Boolean						gRestoringSavedGame;
 extern	Boolean						gSongPlayingFlag;

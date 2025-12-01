@@ -779,11 +779,14 @@ Boolean KnockSpiderOnButt(ObjNode *enemy, float dx, float dy, float dz, float da
 	enemy->ButtTimer = 2.0;
 
 
-		/* SLOW DOWN PLAYER */
+		/* SLOW DOWN PLAYER (unless nitro boost is active) */
 
-	gDelta.x *= .2f;
-	gDelta.y *= .2f;
-	gDelta.z *= .2f;
+	if (gNitroTimer <= 0.0f)
+	{
+		gDelta.x *= .2f;
+		gDelta.y *= .2f;
+		gDelta.z *= .2f;
+	}
 
 
 		/* HURT & SEE IF KILLED */

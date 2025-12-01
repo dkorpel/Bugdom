@@ -44,7 +44,8 @@ static void StartNitroTrail(void);
 /*    VARIABLES      */
 /*********************/
 
-static float	gNitroTimer,gNitroTrailTick;
+float			gNitroTimer = 0;		// Made global so other modules can check if nitro is active
+static float	gNitroTrailTick;
 int32_t			gNitroParticleGroup;
 
 TQ3Matrix4x4	gBallRotationMatrix;

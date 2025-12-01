@@ -538,11 +538,14 @@ TQ3Vector3D		delta;
 	enemy->Delta.y = 600;
 
 
-		/* SLOW DOWN PLAYER */
+		/* SLOW DOWN PLAYER (unless nitro boost is active) */
 
-	gDelta.x *= .2f;
-	gDelta.y *= .2f;
-	gDelta.z *= .2f;
+	if (gNitroTimer <= 0.0f)
+	{
+		gDelta.x *= .2f;
+		gDelta.y *= .2f;
+		gDelta.z *= .2f;
+	}
 
 
 			/*******************/
