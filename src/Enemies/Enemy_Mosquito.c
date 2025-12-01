@@ -495,6 +495,7 @@ static const TQ3Point3D headOffset = {0,18,-17};
 
 static void UpdateMosquito(ObjNode *theNode)
 {
+	if (0) // TODO: too many sounds, buzz should only play when player is close enough
 	if (theNode->Skeleton->AnimNum != MOSQUITO_ANIM_DEATH)
 	{
 		if (theNode->EffectChannel == -1)

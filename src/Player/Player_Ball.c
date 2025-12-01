@@ -397,15 +397,17 @@ float	dx, dy;
 		PlayEffect3D(EFFECT_JUMP, &gCoord);
 	}
 			/* PREVENT GDELTA FROM GOING OVERBOARD (SOURCE PORT FIX) */
+			/* Double max speed when nitro is active */
 
+	float maxSpeed = (gNitroTimer > 0.0f) ? (PLAYER_MAX_SPEED_BALL * 2.0f) : PLAYER_MAX_SPEED_BALL;
 	float vl = FastVectorLength2D(gDelta.x, gDelta.z);
-	if (vl > PLAYER_MAX_SPEED_BALL)
+	if (vl > maxSpeed)
 	{
 //		SDL_Log("Regulate overkill gDelta x=%.0f z=%.0f\n", gDelta.x, gDelta.z);
 		TQ3Vector2D gd2;
 		FastNormalizeVector2D(gDelta.x, gDelta.z, &gd2);
-		gDelta.x = gd2.x * PLAYER_MAX_SPEED_BALL;
-		gDelta.z = gd2.y * PLAYER_MAX_SPEED_BALL;
+		gDelta.x = gd2.x * maxSpeed;
+		gDelta.z = gd2.y * maxSpeed;
 	}
 }
 

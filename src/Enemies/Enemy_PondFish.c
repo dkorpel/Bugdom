@@ -28,7 +28,7 @@ static void PondFish_ContinueEatingPlayer(ObjNode *fish);
 /*    CONSTANTS             */
 /****************************/
 
-#define	MAX_PONDFISH			64		// Original 3 is too low with larger draw distance
+#define	MAX_PONDFISH			32		// Original 3 is too low with larger draw distance
 
 #define	PONDFISH_Y				(WATER_Y-240.0f)
 
@@ -81,8 +81,8 @@ Boolean AddEnemy_PondFish(TerrainItemEntryType *itemPtr, long x, long z)
 {
 ObjNode	*newObj;
 
-	if (gNumEnemies >= MAX_ENEMIES)					// keep from getting absurd
-		return(false);
+	// if (gNumEnemies >= MAX_ENEMIES)					// keep from getting absurd
+	// 	return(false);
 
 	if (gNumEnemyOfKind[ENEMY_KIND_PONDFISH] >= MAX_PONDFISH)
 		return(false);

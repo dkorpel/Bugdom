@@ -71,12 +71,12 @@ static void DrawMinimap(void);
 #define	INFOBAR_TEXTURE_HEIGHT	128
 #define	BOTTOM_BAR_Y_IN_TEXTURE	64
 
-#define	MINIMAP_SIZE		120		// minimap square size in pixels
-#define	MINIMAP_X			10		// minimap X position (bottom-left)
-#define	MINIMAP_RANGE_MIN	5000.0f		// minimum range (most zoomed in)
-#define	MINIMAP_RANGE_MAX	40000.0f	// maximum range (most zoomed out)
-#define	MINIMAP_RANGE_DEFAULT	20000.0f	// default range
-#define	MINIMAP_RANGE_STEP	8000.0f		// zoom step size
+#define	MINIMAP_SIZE           120 // minimap square size in pixels
+#define	MINIMAP_X              10  // minimap X position (bottom-left)
+#define	MINIMAP_RANGE_MIN      5000.0f // minimum range (most zoomed in)
+#define	MINIMAP_RANGE_MAX      30000.0f // maximum range (most zoomed out)
+#define	MINIMAP_RANGE_DEFAULT  30000.0f // default range
+#define	MINIMAP_RANGE_STEP	   8000.0f // zoom step size
 
 
 		/* INFOBAR OBJTYPES */
@@ -1435,9 +1435,9 @@ static void DrawMinimap(void)
 	mapY = minimapY + MINIMAP_SIZE/2;
 
 	glBegin(GL_TRIANGLES);
-		glVertex2f(mapX, mapY - 8);         // top (pointing forward)
-		glVertex2f(mapX - 6, mapY + 5);     // bottom left
-		glVertex2f(mapX + 6, mapY + 5);     // bottom right
+		glVertex2f(mapX, mapY - 4);         // top (pointing forward)
+		glVertex2f(mapX - 3, mapY + 2.5);     // bottom left
+		glVertex2f(mapX + 3, mapY + 2.5);     // bottom right
 	glEnd();
 
 	// Restore GL state
